@@ -1,18 +1,19 @@
 ![django-logic-celery](https://user-images.githubusercontent.com/6745569/87846587-7e57f580-c903-11ea-8ef7-b3ca129c92b1.png)
 
-> **⚠️ Deprecation Notice**
+> **Retired package**
 >
-> This package is **deprecated** and will not receive further updates.
+> Do not install this package. It was written for `django-logic` 0.1.x (2020).
+> It does not work with `django-logic` 1.0.0 or later.
 >
-> Starting with [`django-logic`](https://github.com/Borderless360/django-logic) **v0.3.0**, Celery support is built directly into the core package via `BackgroundTransition` and `BackgroundAction` — with full DB-backed durability, automatic retry, and queue routing.
+> Since `django-logic` 0.16.0, background transitions need no Celery and no broker.
+> Declare a `BackgroundTransition` and run the built-in worker:
+> `python manage.py dl_worker --queues django_logic`.
 >
-> **Migration path:**
-> 1. Upgrade to `django-logic >= 0.3.0`
-> 2. Replace `CeleryTransition` with `BackgroundTransition`
-> 3. Replace `CeleryAction` with `BackgroundAction`
-> 4. Remove `django-logic-celery` from your dependencies
->
-> See the [django-logic documentation](https://github.com/Borderless360/django-logic) for the new API.
+> **To move an old project:**
+> 1. Remove `django-logic-celery` and the Celery wiring from the project.
+> 2. Replace `CeleryTransition` with `BackgroundTransition` from `django_logic.background`.
+> 3. Replace `CeleryAction` with a `BackgroundTransition` that has no `target`.
+> 4. Follow the [upgrade guide of django-logic](https://github.com/Borderless360/django-logic/blob/master/docs/upgrading.md).
 
 ---
 
@@ -27,18 +28,14 @@ as it implements the core functionality and the very package is the only extensi
 
 ## Installation
 
-Use the package manager [pip](https://pip.pypa.io/en/stable/) to install Django-Logic-Celery.
-
-```bash
-pip install django-logic-celery
-```
+Do not install this package. Install [django-logic](https://github.com/Borderless360/django-logic#install).
 
 ## Contributing
 
-This package is deprecated. Please contribute to [django-logic](https://github.com/Borderless360/django-logic) instead.
+This package is retired. Contribute to [django-logic](https://github.com/Borderless360/django-logic).
 
 ## License
 [MIT](https://choosealicense.com/licenses/mit/)
 
 ## Project status
-**Deprecated** — superseded by `django-logic >= 0.3.0`.
+**Retired.** `django-logic` 0.16.0 and later run background transitions without Celery.
